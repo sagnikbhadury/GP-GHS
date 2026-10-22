@@ -1,3 +1,9 @@
+# GPGHS 1.0.1
+
+* `gpghs_graph()` with `n_cores > 1` now works when the package is installed in a
+  library that is not on the workers' default path (the library paths of the
+  session are propagated to the workers).
+
 # GPGHS 1.0.0
 
 The package now contains the code of the article "Spatially Varying

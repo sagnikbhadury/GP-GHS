@@ -1,7 +1,7 @@
 Package: GPGHS
 Type: Package
 Title: Spatially Varying Conditional-Dependence Networks with the Gaussian Process Group Horseshoe
-Version: 1.0.0
+Version: 1.0.1
 Authors@R: c(
     person("Sagnik", "Bhadury", email = "bhadury@upenn.edu", role = c("aut", "cre")),
     person("Jeremy T.", "Gaskins", role = "aut"),

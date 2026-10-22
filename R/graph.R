@@ -86,20 +86,32 @@ gpghs_graph <- function(Y, coords, m = 5, nu = 1.5, rho = NULL, L_factor = 1.5,
   S_diag <- hsgp$S_diag
   m2     <- hsgp$m2
 
+  ## The worker function lives in a plain environment that holds everything it
+  ## needs, including copies of the two package functions it calls, so that the
+  ## parallel workers do not have to load the package (which fails when the
+  ## package is installed in a library the workers do not see, or when a
+  ## different version is installed than the one running).
+  wenv <- new.env(parent = globalenv())
+  wenv$sampler <- gp_group_horseshoe_sampler; environment(wenv$sampler) <- globalenv()
+  wenv$summarize <- summarize_node;            environment(wenv$summarize) <- globalenv()
+  for (nm in c("Y_scaled", "node_names", "phi", "S_diag", "m2", "p", "nmc", "burn", "thin",
+               "edge_threshold", "seed"))
+    assign(nm, get(nm, envir = environment()), envir = wenv)
   run_node <- function(s) {
     if (!is.null(seed)) set.seed(seed + s)
     y_s <- as.vector(Y_scaled[, s])
     X_s <- Y_scaled[, -s, drop = FALSE]
     q   <- ncol(X_s)
-    fit  <- gp_group_horseshoe_sampler(y = y_s, X_s = X_s, phi = phi, S_diag = S_diag,
-                                       nmc = nmc, burn = burn, thin = thin)
-    summ <- summarize_node(fit, phi, S_diag, q, m2, node_names[-s], edge_threshold)
+    fit  <- sampler(y = y_s, X_s = X_s, phi = phi, S_diag = S_diag,
+                    nmc = nmc, burn = burn, thin = thin)
+    summ <- summarize(fit, phi, S_diag, q, m2, node_names[-s], edge_threshold)
     list(s = s, nbr_idx = (1:p)[-s],
          edge_active = as.integer(summ$edge_summary$edge_active),
          kappa_mean = summ$kappa_mean, edge_maps = summ$edge_maps,
          edge_maps_sd = summ$edge_maps_sd, edge_summary = summ$edge_summary,
          sigma = summ$sigma_mean, tau = summ$tau_mean)
   }
+  environment(run_node) <- wenv
 
   nodes <- which(estimable)
   if (n_cores == 1L) {
@@ -110,10 +122,6 @@ gpghs_graph <- function(Y, coords, m = 5, nu = 1.5, rho = NULL, L_factor = 1.5,
   } else {
     cl <- parallel::makeCluster(n_cores)
     on.exit(parallel::stopCluster(cl), add = TRUE)
-    parallel::clusterExport(cl, varlist = c("Y_scaled", "node_names", "phi", "S_diag", "m2", "p",
-                                            "nmc", "burn", "thin", "edge_threshold", "seed"),
-                            envir = environment())
-    parallel::clusterEvalQ(cl, library(GPGHS))
     node_results <- parallel::parLapply(cl, nodes, run_node)
   }
 
