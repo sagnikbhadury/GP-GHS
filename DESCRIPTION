@@ -1,6 +1,6 @@
 Package: GPGHS
 Type: Package
-Title: Spatially Varying Conditional-Dependence Networks with the Gaussian Process Group Horseshoe
+Title: Varying Coefficient Model for Conditional-Dependence Networks in Spatial Omics
 Version: 1.0.1
 Authors@R: c(
     person("Sagnik", "Bhadury", email = "bhadury@upenn.edu", role = c("aut", "cre")),

@@ -1,4 +1,4 @@
-# GP-GHS: spatially varying conditional-dependence networks for spatial transcriptomics and multiplexed imaging
+# GP-GHS: a varying coefficient model for conditional-dependence networks in spatial omics
 
 `GPGHS` is an R package that estimates a sparse conditional-dependence network among
 `p` variables observed at `n` locations of a tissue section, with an edge strength that
@@ -19,8 +19,8 @@ The method is the **Gaussian process group horseshoe (GP-GHS)**:
 * a predictor is selected when the shrinkage factor of its group is below one half, and
   the two directed decisions of a pair are combined by the AND rule.
 
-It accompanies the article *Spatially Varying Conditional-Dependence Networks for
-Spatial Transcriptomics and Multiplexed Imaging* by Sagnik Bhadury, Jeremy T. Gaskins
+It accompanies the article *A Varying Coefficient Model for Conditional-Dependence
+Networks in Spatial Omics* by Sagnik Bhadury, Jeremy T. Gaskins
 and Arvind Rao (submitted). The `analysis/` folder holds the scripts that produce every
 table and figure of the article and its supplement.
 
@@ -371,8 +371,8 @@ Every function has a help page (`?gpghs_graph`).
 
 ## Citation and license
 
-Bhadury, S., Gaskins, J. T. and Rao, A. (2026). Spatially varying conditional-dependence
-networks for spatial transcriptomics and multiplexed imaging. Submitted.
+Bhadury, S., Gaskins, J. T. and Rao, A. (2026). A varying coefficient model for
+conditional-dependence networks in spatial omics. Submitted.
 
 The method builds on the grouped horseshoe of Xu et al. (2016), the Hilbert space
 Gaussian process approximation of Solin and Sarkka (2020) and Riutort-Mayol et al.

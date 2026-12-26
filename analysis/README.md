@@ -1,6 +1,6 @@
-# Reproducibility materials for the JASA ACS submission
+# Reproducibility materials for the article
 
-Manuscript: "Spatially Varying Conditional-Dependence Networks for Spatial Transcriptomics and Multiplexed Imaging" (GP-GHS).
+Manuscript: "A Varying Coefficient Model for Conditional-Dependence Networks in Spatial Omics" (GP-GHS).
 
 JASA requires the Author Contributions Checklist (ACC) form, code, data and the workflow with the
 *revised* manuscript (reproducibility review starts when a revision is invited); they are encouraged
